@@ -278,6 +278,16 @@
     #v-report{display:block!important;margin:0;padding:0}
     .wrap{max-width:none;padding:0}
   }
+
+  #v-log{position:relative}
+  .herotap{position:absolute;left:50%;margin-left:-90px;width:180px;height:180px;border-radius:50%;border:0;background:transparent;cursor:pointer;z-index:5;padding:0}
+  .herotap:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+  .banner[hidden],[hidden]{display:none!important}
+
+  .bigface svg,.fframe{display:block;width:100%;height:100%}
+  .fframe{opacity:.6;animation:ffade .22s ease-out}
+  @keyframes ffade{from{opacity:0}to{opacity:.6}}
+  @media (prefers-reduced-motion: reduce){.fframe{animation:none}}
 </style>
 </head>
 <body>
@@ -298,6 +308,7 @@
       <div class="num empty" id="bigNum">0–10</div>
       <div class="bigface" id="bigFace"></div>
     </div>
+    <button class="herotap" id="heroTap" aria-label="Choose your pain level from 0 to 10"></button>
     <div class="bigword" id="bigWord">Tap the line that fits best</div>
     <p class="todnote" id="todNote"></p>
     <div class="faces" id="scale" role="radiogroup" aria-label="Pain level from 0 to 10"></div>
@@ -544,6 +555,22 @@
       el.appendChild(b);
     }
   }
+  // Friendly face from the app icon, shown before a level is picked
+  const welcomeFace=()=>`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10.5 18 Q14 13.5 17.5 18 M22.5 18 Q26 13.5 29.5 18" fill="none" stroke="${G}" stroke-width="2.6" stroke-linecap="round"/><path d="M11 24 Q20 34 29 24" fill="none" stroke="${G}" stroke-width="2.8" stroke-linecap="round"/></svg>`;
+  const softFrame=svg=>`<div class="fframe">${svg}</div>`;
+  // Intro: the faint face runs once from 0 to 10, then settles on the friendly face
+  let introT=[];
+  function stopIntro(){ introT.forEach(clearTimeout); introT=[]; }
+  function playIntro(){
+    stopIntro();
+    if(draft.level!==null||window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const el=$('#bigFace'), step=340, start=500;
+    for(let i=0;i<=10;i++) introT.push(setTimeout(()=>{ if(draft.level===null) el.innerHTML=softFrame(faceSvg(i,G)); },start+i*step));
+    introT.push(setTimeout(()=>{ if(draft.level===null) el.innerHTML=softFrame(welcomeFace()); },start+10*step+700));
+  }
+  function positionHeroTap(){ const h=$('#v-log .hero'), b=$('#heroTap'); if(h&&b) b.style.top=h.offsetTop+'px'; }
+  $('#heroTap').onclick=()=>{ const el=$('#scale'); el.scrollIntoView({behavior:'smooth',block:'start'}); const first=el.querySelector('.frow.sel')||el.querySelector('.frow'); setTimeout(()=>first&&first.focus({preventScroll:true}),450); };
+  window.addEventListener('resize',positionHeroTap);
   const painWord=i=>WORDS[i]+(/pain/i.test(WORDS[i])?'':' pain');
 
   // Striped-T wordmark
@@ -600,8 +627,8 @@
   }
   function renderHero(){
     const n=$('#bigNum'), i=draft.level;
-    if(i===null){ n.textContent='0–10'; n.classList.add('empty'); $('#bigFace').innerHTML=''; $('#bigWord').textContent='Tap the line that fits best'; }
-    else { n.textContent=i; n.classList.remove('empty'); $('#bigFace').innerHTML=faceSvg(i,INK); $('#bigWord').textContent=painWord(i); }
+    if(i===null){ n.textContent='0–10'; n.classList.add('empty'); $('#bigFace').innerHTML=softFrame(welcomeFace()); $('#bigWord').textContent='Tap the line that fits best'; }
+    else { stopIntro(); n.textContent=i; n.classList.remove('empty'); $('#bigFace').innerHTML=faceSvg(i,INK); $('#bigWord').textContent=painWord(i); }
   }
   faceList($('#scale'),i=>{ draft.level=i; renderHero(); $('#saveBtn').disabled=false; $('#saveHint').textContent='Saved with today’s date and time.'; if(navigator.vibrate) navigator.vibrate(8); });
 
@@ -736,8 +763,8 @@
   }
   function renderBanner(){
     const e=dueFollow(), b=$('#followBanner');
-    if(!e){ b.hidden=true; return; }
-    b.hidden=false;
+    if(!e){ b.hidden=true; positionHeroTap(); return; }
+    b.hidden=false; positionHeroTap();
     b.innerHTML=`<span class="t"><b>Did it help?</b><span>You used ${esc(txLabel(e))} at ${fmtTime(new Date(e.txT))}. How is your pain now?</span></span><span class="go" aria-hidden="true">›</span>`;
     b.onclick=()=>openFollow(e);
     if(!e.notified && 'Notification' in window && Notification.permission==='granted' && document.hidden){
@@ -1055,7 +1082,7 @@
     document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
     document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===TABOF[v]));
     $('#hdr').style.display=v==='report'?'none':'';
-    if(v==='log'){ renderTod(); renderSummaries(); renderBanner(); }
+    if(v==='log'){ renderTod(); renderSummaries(); renderBanner(); positionHeroTap(); }
     if(v==='where') renderBodies();
     if(v==='sm') renderFive();
     if(v==='tx') renderTx();
@@ -1179,7 +1206,7 @@
     const sl=avgOf(data.filter(e=>e.sleep).map(e=>e.sleep)), md=avgOf(data.filter(e=>e.mood).map(e=>e.mood)), av=avgOf(data.map(e=>e.level));
     const logo=`<svg width="40" height="54" viewBox="0 0 40 54" aria-hidden="true"><circle cx="20" cy="34" r="20" fill="#76B38C"/><circle cx="20" cy="20" r="20" fill="#2F6B33" style="mix-blend-mode:multiply"/></svg>`;
     let h=`<div class="rh"><div class="logo">${logo}<div><div style="font-size:28px;font-weight:800;letter-spacing:.38em;line-height:1">${stripedT(20,INK)}ALLY</div>
-      <div style="font-size:17px;font-weight:700;margin-top:6px">Pain summary for my doctor</div><div style="font-size:12px;font-weight:600;color:#2F6B33">from the Tally chronic pain tracker app</div></div></div>
+      <div style="font-size:17px;font-weight:700;margin-top:6px">Pain summary for medical team</div><div style="font-size:12px;font-weight:600;color:#2F6B33">from the Tally chronic pain tracker app</div></div></div>
       <div style="text-align:right;line-height:1.5"><b>${name?esc(name):'&nbsp;'}</b><br>${dfmt(start)} – ${dfmt(new Date())} · ${days} days<br>${data.length} entries</div></div>
       <div class="src"><b>SOURCE</b><span>Everything on this page was recorded by the patient in the <b>Tally</b> app on their phone and summarised automatically by Tally. Pain, sleep and mood are the patient’s own ratings.</span></div>`;
     if(!data.length){ $('#rp').innerHTML=h+'<p style="margin-top:20px">No entries in this period yet.</p>'; return; }
@@ -1294,10 +1321,12 @@
     if(document.hidden){ hiddenAt=Date.now(); return; }
     tick(); renderBanner(); checkReminders();
     const onLog=$('#v-log').classList.contains('on');
-    if(hiddenAt&&Date.now()-hiddenAt>3*60*1000&&!onLog&&draft.level===null&&!$('#v-report').classList.contains('on')) go('log');
+    const away=hiddenAt&&Date.now()-hiddenAt>3*60*1000;
+    if(away&&!onLog&&draft.level===null&&!$('#v-report').classList.contains('on')){ go('log'); playIntro(); }
+    else if(away&&onLog) playIntro();
     else if(onLog) renderTod();
   });
-  resetForm(); renderTod(); renderBanner(); checkReminders();
+  resetForm(); renderTod(); renderBanner(); positionHeroTap(); checkReminders(); playIntro();
   if(location.hash==='#report') go('report');
   if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
