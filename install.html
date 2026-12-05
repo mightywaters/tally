@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Put Tally on your home screen</title>
+<meta name="description" content="Tally is a simple, free chronic pain tracker. Add it to your home screen in a few taps.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tally — a simple chronic pain tracker">
+<meta property="og:description" content="Log your pain in one tap, see your patterns, and share a one-page summary with your medical team. Free, and your entries stay on your phone.">
+<meta property="og:image" content="https://mightywaters.github.io/tally/og-image.png">
+<meta property="og:url" content="https://mightywaters.github.io/tally/install.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mightywaters.github.io/tally/og-image.png">
+<meta name="theme-color" content="#FBF7E6">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#FBF7E6;--paper:#F4EFD9;--ink:#1E1C1A;--green:#2F6B33;--mint:#76B38C;--muted:#6B675E;--line:#D9D2B6;--font:"Jost","Futura","Century Gothic","Avenir Next",system-ui,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font)}
+  .wrap{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 30px) 22px 48px}
+  .brand{display:flex;align-items:center;gap:16px}
+  .brand img{width:72px;height:72px;border-radius:16px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+  .wm{font-size:34px;font-weight:800;letter-spacing:.42em;line-height:1}
+  .wm svg{display:inline-block;vertical-align:baseline;margin-right:.42em}
+  .tag{color:var(--muted);font-size:15px;margin-top:6px}
+  h1{font-size:28px;line-height:1.15;margin:30px 0 6px}
+  .sub{color:var(--muted);font-size:16px;margin:0 0 20px;line-height:1.45}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);border:2.5px solid var(--ink)}
+  .tabs button,.sw button{border:0;background:transparent;padding:12px 4px;font:600 15px var(--font);color:var(--ink);cursor:pointer}
+  .tabs button+button{border-left:2.5px solid var(--ink)}
+  .tabs button.on,.sw button.on{background:var(--ink);color:var(--cream)}
+  .sw{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);margin-top:14px}
+  .sw button{padding:9px 4px;font-size:14px}
+  .sw button+button{border-left:2px solid var(--ink)}
+  .lbl{font-size:12px;font-weight:700;letter-spacing:.18em;margin:20px 0 6px}
+  ol{list-style:none;padding:0;margin:18px 0 0;counter-reset:s}
+  li{display:flex;gap:16px;align-items:center;padding:14px 0;border-bottom:1.5px solid var(--line);counter-increment:s}
+  li:first-child{border-top:2px solid var(--ink)}
+  li .t{flex:1;font-size:16px;line-height:1.4}
+  li .t::before{content:counter(s);display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--green);color:var(--cream);font-weight:700;font-size:15px;margin-right:10px;vertical-align:middle}
+  li b{font-weight:700}
+  li svg{flex:none;width:78px;height:110px}
+  .note{background:var(--paper);padding:14px 16px;margin-top:20px;font-size:15px;line-height:1.45}
+  .open{display:block;text-align:center;margin-top:26px;background:var(--ink);color:var(--cream);font-weight:700;font-size:18px;letter-spacing:.18em;padding:18px;text-decoration:none}
+  .pane[hidden]{display:none}
+  .small{font-size:13px;color:var(--muted);margin-top:22px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><img src="icon-192.png" alt="Tally app icon">
+    <div><div class="wm" aria-label="Tally"><span aria-hidden="true"><svg width="28.5" height="31" viewBox="0 0 28.52 31"><rect x="0" y="0" width="28.52" height="2.33" fill="#1E1C1A"/><rect x="0" y="3.72" width="28.52" height="2.33" fill="#1E1C1A"/><rect x="0" y="7.44" width="28.52" height="2.33" fill="#1E1C1A"/><rect x="0" y="11.16" width="28.52" height="2.33" fill="#1E1C1A"/><rect x="10.08" y="15.66" width="8.37" height="15.34" fill="#1E1C1A"/></svg>ALLY</span></div>
+      <div class="tag">A simple chronic pain tracker</div></div></div>
+
+  <h1>Put Tally on your home screen</h1>
+  <p class="sub">Then it opens like any other app, full screen, with one tap. It's free and there's nothing to sign up for. Your entries stay on your phone.</p>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" data-d="ios">iPhone &amp; iPad</button>
+    <button role="tab" data-d="android">Android</button>
+    <button role="tab" data-d="pc">Computer</button>
+  </div>
+
+  <!-- iPhone / iPad -->
+  <div class="pane" id="p-ios">
+    <div class="lbl">WHICH BROWSER ARE YOU USING?</div>
+    <div class="sw" role="tablist"><button data-b="safari">Safari</button><button data-b="chrome">Chrome</button></div>
+    <ol id="ios-safari">
+      <li><span class="t">Open this page in <b>Safari</b>.</span><svg viewBox="0 0 78 110" aria-hidden="true"><rect x="2" y="2" width="74" height="106" rx="12" fill="#FBF7E6" stroke="#1E1C1A" stroke-width="2.5"/><rect x="8" y="88" width="62" height="12" rx="6" fill="#F4EFD9" stroke="#1E1C1A" stroke-width="1"/><text x="39" y="50" text-anchor="middle" font-size="10" font-weight="700" font-family="Jost,sans-serif" fill="#1E1C1A">Safari</text><text x="39" y="97" text-anchor="middle" font-size="7" font-weight="700" font-family="Jost,sans-serif" fill="#1E1C1A">tally…</text></svg></li>
+      <li><span class="t">Tap the <b>Share</b> button <span aria-hidden="true">(a square with an arrow pointing up)</span> at the bottom of the screen. On iPad it's at the top.</span><svg viewBox="0 0 78 110" aria-hidden="true"><rect x="2" y="2" width="74" height="106" rx="12" fill="#FBF7E6" stroke="#1E1C1A" stroke-width="2.5"/><rect x="2" y="86" width="74" height="22" rx="0" fill="#F4EFD9"/><g stroke="#1E1C1A" stroke-width="1.8" fill="none" stroke-linecap="round"><rect x="34.5" y="95" width="9" height="8" rx="1"/><path d="M39 99 V90 M36 93 L39 90 L42 93"/></g><circle cx="39" cy="97" r="10" fill="none" stroke="#2F6B33" stroke-width="3"/><path d="M14 97 l-4 0 M10 97 l3 -3 M10 97 l3 3" stroke="#1E1C1A" stroke-width="1.6" fill="none"/></svg></li>
+      <li><span class="t">Scroll down and tap <b>Add to Home Screen</b>. If you don't see it, tap <b>Edit Actions</b> and add it.</span><svg viewBox="0 0 78 110" aria-hidden="true"><rect x="2" y="2" width="74" height="106" rx="12" fill="#FBF7E6" stroke="#1E1C1A" stroke-width="2.5"/><rect x="9" y="30" width="60" height="11" rx="2" fill="#F4EFD9"/><rect x="9" y="45" width="60" height="11" rx="2" fill="#F4EFD9"/><rect x="9" y="60" width="60" height="11" rx="2" fill="#F4EFD9"/><rect x="9" y="75" width="60" height="11" rx="2" fill="#F4EFD9"/><rect x="9" y="60" width="60" height="11" rx="2" fill="#76B38C"/><rect x="58" y="62" width="7" height="7" rx="1.5" fill="none" stroke="#1E1C1A" stroke-width="1.3"/><path d="M61.5 63.5 v4 M59.5 65.5 h4" stroke="#1E1C1A" stroke-width="1.3"/><rect x="6" y="57" width="66" height="17" rx="4" fill="none" stroke="#2F6B33" stroke-width="3"/></svg></li>
+      <li><span class="t">Tap <b>Add</b> in the top corner. Tally is now on your home screen.</span><svg viewBox="0 0 78 110" aria-hidden="true"><rect x="2" y="2" width="74" height="106" rx="12" fill="#FBF7E6" stroke="#1E1C1A" stroke-width="2.5"/><rect x="11" y="16" width="11" height="11" rx="3" fill="#C9C2AA"/><rect x="26" y="16" width="11" height="11" rx="3" fill="#C9C2AA"/><rect x="41" y="16" width="11" height="11" rx="3" fill="#C9C2AA"/><rect x="56" y="16" width="11" height="11" rx="3" fill="#C9C2AA"/><rect x="11" y="34" width="11" height="11" rx="3" fill="#C9C2AA"/><rect x="41" y="34" width="11" height="11" rx="3" fill="#C9C2AA"/><rect x="56" y="34" width="11" height="11" rx="3" fill="#C9C2AA"/><g><rect x="26" y="34" width="11" height="11" rx="3" fill="#FBF7E6" stroke="#1E1C1A" stroke-width="1"/><circle cx="31.5" cy="40.82" r="3.3" fill="#76B38C"/><circle cx="31.5" cy="37.96" r="3.3" fill="#2F6B33"/></g><circle cx="31.5" cy="39.5" r="10" fill="none" stroke="#2F6B33" stroke-width="3"/></svg></li>
+    </ol>
+    <ol id="ios-chrome" hidden>
+      <li><span class="t">Open this page in <b>Chrome</b>. (Needs iOS 16.4 or newer.)</span><svg viewBox="0 0 78 110" aria-hidden="true"><rect x="2" y="2" width="74" height="106" rx="12" fill="#FBF7E6" stroke="#1E1C1A" stroke-width="2.5"/><rect x="8" y="10" width="62" height="12" rx="6" fill="#F4EFD9" stroke="#1E1C1A" stroke-width="1"/><text x="39" y="58" text-anchor="middle" font-size="10" font-weight="700" font-family="Jost,sans-serif" fill="#1E1C1A">Chrome</text><text x="39" y="19" text-anchor="middle" font-size="7" font-weight="700" font-family="Jost,sans-serif" fill="#1E1C1A">tally…</text></svg></li>
+      <li><span class="t">Tap the <b>Share</b> button <span aria-hidden="true">(square with an arrow)</span> at the right end of the address bar.</span><svg viewBox="0 0 78 110" aria-hidden="true"><rect x="2" y="2" width="74" height="106" rx="12" fill="#FBF7E6" stroke="#1E1C1A" stroke-width="2.5"/><rect x="8" y="10" width="62" height="14" rx="7" fill="#F4EFD9" stroke="#1E1C1A" stroke-width="1"/><g stroke="#1E1C1A" stroke-width="1.8" fill="none" stroke-linecap="round"><rect x="56.5" y="15" width="9" height="8" rx="1"/><path d="M61 19 V10 M58 13 L61 10 L64 13"/></g><circle cx="61" cy="17" r="9" fill="none" stroke="#2F6B33" stroke-width="3"/></svg></li>
+      <li><span class="t">Scroll down and tap <b>Add to Home Screen</b>.</span><svg viewBox="0 0 78 110" aria-hidden="true"><rect x="2" y="2" width="74" height="106" rx="12" fill="#FBF7E6" stroke="#1E1C1A" stroke-width="2.5"/><rect x="9" y="30" width="60" height="11" rx="2" fill="#F4EFD9"/><rect x="9" y="45" width="60" height="11" rx="2" fill="#F4EFD9"/><rect x="9" y="60" width="60" height="11" rx="2" fill="#F4EFD9"/><rect x="9" y="75" width="60" height="11" rx="2" fill="#F4EFD9"/><rect x="9" y="60" width="60" height="11" rx="2" fill="#76B38C"/><rect x="58" y="62" width="7" height="7" rx="1.5" fill="none" stroke="#1E1C1A" stroke-width="1.3"/><path d="M61.5 63.5 v4 M59.5 65.5 h4" stroke="#1E1C1A" stroke-width="1.3"/><rect x="6" y="57" width="66" height="17" rx="4" fill="none" stroke="#2F6B33" stroke-width="3"/></svg></li>
+      <li><span class="t">Tap <b>Add</b>. Tally is now on your home screen.</span><svg viewBox="0 0 78 110" aria-hidden="true"><rect x="2" y="2" width="74" height="106" rx="12" fill="#FBF7E6" stroke="#1E1C1A" stroke-width="2.5"/><rect x="11" y="16" width="11" height="11" rx="3" fill="#C9C2AA"/><rect x="26" y="16" width="11" height="11" rx="3" fill="#C9C2AA"/><rect x="41" y="16" width="11" height="11" rx="3" fill="#C9C2AA"/><rect x="56" y="16" width="11" height="11" rx="3" fill="#C9C2AA"/><rect x="11" y="34" width="11" height="11" rx="3" fill="#C9C2AA"/><rect x="41" y="34" width="11" height="11" rx="3" fill="#C9C2AA"/><rect x="56" y="34" width="11" height="11" rx="3" fill="#C9C2AA"/><g><rect x="26" y="34" width="11" height="11" rx="3" fill="#FBF7E6" stroke="#1E1C1A" stroke-width="1"/><circle cx="31.5" cy="40.82" r="3.3" fill="#76B38C"/><circle cx="31.5" cy="37.96" r="3.3" fill="#2F6B33"/></g><circle cx="31.5" cy="39.5" r="10" fill="none" stroke="#2F6B33" stroke-width="3"/></svg></li>
+    </ol>
+    <p class="note">Tip: open Tally from the home screen icon, not from the browser. Reminders and notifications on iPhone only work that way.</p>
+  </div>
+
+  <!-- Android -->
+  <div class="pane" id="p-android" hidden>
+    <ol>
+      <li><span class="t">Open this page in <b>Chrome</b>.</span><svg viewBox="0 0 78 110" aria-hidden="true"><rect x="2" y="2" width="74" height="106" rx="12" fill="#FBF7E6" stroke="#1E1C1A" stroke-width="2.5"/><rect x="8" y="10" width="62" height="12" rx="6" fill="#F4EFD9" stroke="#1E1C1A" stroke-width="1"/><text x="39" y="58" text-anchor="middle" font-size="10" font-weight="700" font-family="Jost,sans-serif" fill="#1E1C1A">Chrome</text><text x="39" y="19" text-anchor="middle" font-size="7" font-weight="700" font-family="Jost,sans-serif" fill="#1E1C1A">tally…</text></svg></li>
+      <li><span class="t">Tap the <b>⋮ menu</b> (three dots) in the top-right corner.</span><svg viewBox="0 0 78 110" aria-hidden="true"><rect x="2" y="2" width="74" height="106" rx="12" fill="#FBF7E6" stroke="#1E1C1A" stroke-width="2.5"/><rect x="8" y="10" width="50" height="14" rx="7" fill="#F4EFD9" stroke="#1E1C1A" stroke-width="1"/><circle cx="66" cy="12" r="1.6" fill="#1E1C1A"/><circle cx="66" cy="17" r="1.6" fill="#1E1C1A"/><circle cx="66" cy="22" r="1.6" fill="#1E1C1A"/><circle cx="66" cy="17" r="8" fill="none" stroke="#2F6B33" stroke-width="3"/></svg></li>
+      <li><span class="t">Tap <b>Add to Home screen</b> or <b>Install app</b>.</span><svg viewBox="0 0 78 110" aria-hidden="true"><rect x="2" y="2" width="74" height="106" rx="12" fill="#FBF7E6" stroke="#1E1C1A" stroke-width="2.5"/><rect x="30" y="8" width="42" height="64" rx="3" fill="#FBF7E6" stroke="#1E1C1A" stroke-width="1.3"/><rect x="34" y="14" width="34" height="6" rx="1" fill="#F4EFD9"/><rect x="34" y="25" width="34" height="6" rx="1" fill="#F4EFD9"/><rect x="34" y="36" width="34" height="6" rx="1" fill="#F4EFD9"/><rect x="34" y="47" width="34" height="6" rx="1" fill="#F4EFD9"/><rect x="34" y="58" width="34" height="6" rx="1" fill="#F4EFD9"/><rect x="34" y="47" width="34" height="6" rx="1" fill="#76B38C"/><rect x="31" y="43" width="40" height="14" rx="3" fill="none" stroke="#2F6B33" stroke-width="3"/></svg></li>
+      <li><span class="t">Tap <b>Install</b> (or <b>Add</b>). Tally is now with your other apps.</span><svg viewBox="0 0 78 110" aria-hidden="true"><rect x="2" y="2" width="74" height="106" rx="12" fill="#FBF7E6" stroke="#1E1C1A" stroke-width="2.5"/><rect x="11" y="16" width="11" height="11" rx="3" fill="#C9C2AA"/><rect x="26" y="16" width="11" height="11" rx="3" fill="#C9C2AA"/><rect x="41" y="16" width="11" height="11" rx="3" fill="#C9C2AA"/><rect x="56" y="16" width="11" height="11" rx="3" fill="#C9C2AA"/><rect x="11" y="34" width="11" height="11" rx="3" fill="#C9C2AA"/><rect x="41" y="34" width="11" height="11" rx="3" fill="#C9C2AA"/><rect x="56" y="34" width="11" height="11" rx="3" fill="#C9C2AA"/><g><rect x="26" y="34" width="11" height="11" rx="3" fill="#FBF7E6" stroke="#1E1C1A" stroke-width="1"/><circle cx="31.5" cy="40.82" r="3.3" fill="#76B38C"/><circle cx="31.5" cy="37.96" r="3.3" fill="#2F6B33"/></g><circle cx="31.5" cy="39.5" r="10" fill="none" stroke="#2F6B33" stroke-width="3"/></svg></li>
+    </ol>
+    <p class="note">Using Samsung Internet? Tap the <b>☰ menu</b> at the bottom, then <b>Add page to</b> › <b>Home screen</b>.</p>
+  </div>
+
+  <!-- Computer -->
+  <div class="pane" id="p-pc" hidden>
+    <ol>
+      <li><span class="t">Open this page in <b>Chrome</b> or <b>Edge</b>.</span><svg viewBox="0 0 78 110" aria-hidden="true"><rect x="4" y="30" width="70" height="46" rx="4" fill="#FBF7E6" stroke="#1E1C1A" stroke-width="2.5"/><path d="M0 80 H78 L72 86 H6Z" fill="#1E1C1A"/><rect x="8" y="34" width="62" height="7" rx="3.5" fill="#F4EFD9" stroke="#1E1C1A" stroke-width="1"/><text x="39" y="62" text-anchor="middle" font-size="8.5" font-weight="700" font-family="Jost,sans-serif" fill="#1E1C1A">Chrome · Edge</text></svg></li>
+      <li><span class="t">Click the <b>Install</b> icon at the right end of the address bar (a small screen with a down arrow).</span><svg viewBox="0 0 78 110" aria-hidden="true"><rect x="4" y="30" width="70" height="46" rx="4" fill="#FBF7E6" stroke="#1E1C1A" stroke-width="2.5"/><path d="M0 80 H78 L72 86 H6Z" fill="#1E1C1A"/><rect x="8" y="34" width="62" height="8" rx="4" fill="#F4EFD9" stroke="#1E1C1A" stroke-width="1"/><rect x="58" y="35.5" width="7" height="5" rx="1" fill="none" stroke="#1E1C1A" stroke-width="1.1"/><path d="M61.5 36.5 v3 M60 38.5 l1.5 1.3 l1.5 -1.3" stroke="#1E1C1A" stroke-width="1" fill="none"/><circle cx="61.5" cy="38" r="7" fill="none" stroke="#2F6B33" stroke-width="3"/></svg></li>
+      <li><span class="t">Click <b>Install</b>. Tally opens in its own window and appears with your apps.</span><svg viewBox="0 0 78 110" aria-hidden="true"><rect x="2" y="2" width="74" height="106" rx="12" fill="#FBF7E6" stroke="#1E1C1A" stroke-width="2.5"/><rect x="11" y="16" width="11" height="11" rx="3" fill="#C9C2AA"/><rect x="26" y="16" width="11" height="11" rx="3" fill="#C9C2AA"/><rect x="41" y="16" width="11" height="11" rx="3" fill="#C9C2AA"/><rect x="56" y="16" width="11" height="11" rx="3" fill="#C9C2AA"/><rect x="11" y="34" width="11" height="11" rx="3" fill="#C9C2AA"/><rect x="41" y="34" width="11" height="11" rx="3" fill="#C9C2AA"/><rect x="56" y="34" width="11" height="11" rx="3" fill="#C9C2AA"/><g><rect x="26" y="34" width="11" height="11" rx="3" fill="#FBF7E6" stroke="#1E1C1A" stroke-width="1"/><circle cx="31.5" cy="40.82" r="3.3" fill="#76B38C"/><circle cx="31.5" cy="37.96" r="3.3" fill="#2F6B33"/></g><circle cx="31.5" cy="39.5" r="10" fill="none" stroke="#2F6B33" stroke-width="3"/></svg></li>
+    </ol>
+    <p class="note">On a Mac with Safari 17 or newer: <b>File</b> › <b>Add to Dock</b>.</p>
+  </div>
+
+  <a class="open" href="./">Open Tally</a>
+  <p class="small">Tally is a log, not medical advice. Your pain entries are kept only on your device and are never sent anywhere.</p>
+</div>
+<script>
+{
+  const ua=navigator.userAgent||'';
+  const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const android=/Android/.test(ua);
+  const chromeIOS=/CriOS/.test(ua);
+  const show=d=>{ document.querySelectorAll('.tabs button').forEach(b=>{ const on=b.dataset.d===d; b.classList.toggle('on',on); b.setAttribute('aria-selected',on); });
+    ['ios','android','pc'].forEach(x=>document.getElementById('p-'+x).hidden=x!==d); };
+  const browser=b=>{ document.querySelectorAll('.sw button').forEach(x=>x.classList.toggle('on',x.dataset.b===b));
+    document.getElementById('ios-safari').hidden=b!=='safari'; document.getElementById('ios-chrome').hidden=b!=='chrome'; };
+  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.d));
+  document.querySelectorAll('.sw button').forEach(b=>b.onclick=()=>browser(b.dataset.b));
+  show(ios?'ios':android?'android':'pc'); browser(chromeIOS?'chrome':'safari');
+}
+</script>
+</body>
+</html>

@@ -10,6 +10,13 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Tally">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tally — a simple chronic pain tracker">
+<meta property="og:description" content="Log your pain in one tap, see your patterns, and share a one-page summary with your medical team. Free, and your entries stay on your phone.">
+<meta property="og:image" content="https://mightywaters.github.io/tally/og-image.png">
+<meta property="og:url" content="https://mightywaters.github.io/tally/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mightywaters.github.io/tally/og-image.png">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -288,6 +295,51 @@
   .fframe{opacity:.6;animation:ffade .22s ease-out}
   @keyframes ffade{from{opacity:0}to{opacity:.6}}
   @media (prefers-reduced-motion: reduce){.fframe{animation:none}}
+
+  /* Breathing */
+  .boffer{text-align:left;margin-top:18px}
+  .bo-card{display:flex;gap:14px;align-items:center;background:var(--green);color:var(--cream);padding:16px}
+  .bo-card b{display:block;font-size:17px}
+  .bo-card span{font-size:14px}
+  .bo-ic{flex:none;width:50px;height:50px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center}
+  .bo-ic i{display:block;width:20px;height:20px;border-radius:50%;background:var(--cream)}
+  .bo-ic.big{width:56px;height:56px}.bo-ic.big i{background:var(--green)}
+  .bpat{border-top:2px solid var(--ink)}
+  .bpat button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-bottom:1.5px solid var(--line);background:transparent;color:var(--ink);padding:12px;font-family:inherit;cursor:pointer}
+  .bpat button span{flex:1}
+  .bpat button b{font-size:17px}
+  .bpat button small{display:block;font-size:14px;color:var(--muted)}
+  .bpat button i{width:22px;height:22px;border-radius:50%;border:2.5px solid var(--ink)}
+  .bpat button.on{background:var(--ink);color:var(--cream)}
+  .bpat button.on small{color:var(--cream)}
+  .bpat button.on i{border-color:var(--cream);background:var(--mint)}
+  .seg.s3b{grid-template-columns:repeat(3,1fr);margin-top:0}
+  .brun-top{display:flex;justify-content:space-between;align-items:center;padding-top:calc(env(safe-area-inset-top,0px) + 18px)}
+  .brun-top span{font-size:13px;font-weight:700;letter-spacing:.2em}
+  .brun-top button{border:0;background:transparent;font:600 16px var(--font);text-decoration:underline;padding:10px 0 10px 16px;cursor:pointer;color:var(--ink)}
+  .bcue{text-align:center;margin-top:30px;min-height:78px}
+  .bcue div{font-size:34px;font-weight:700}
+  .bcue small{display:block;font-size:16px;color:var(--muted);margin-top:4px}
+  .bstage{position:relative;width:300px;height:300px;margin:16px auto 0}
+  .bring{position:absolute;inset:0;border-radius:50%;border:2px dashed #BDB59A}
+  .bgrow{position:absolute;inset:0;border-radius:50%;background:var(--mint);transform:scale(.5);transition-property:transform,background-color;transition-timing-function:ease-in-out}
+  .bcore{position:absolute;left:50%;top:50%;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:var(--green);color:var(--cream);display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:700}
+  .bprog{margin-top:26px}
+  .blines{display:flex;gap:4px}
+  .blines i{flex:1;height:6px;background:#D9D2B6}
+  .blines i.on{background:var(--ink)}
+  .bmeta{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-top:8px}
+  .bctl{margin-top:10px}
+  .bdone{display:flex;gap:14px;align-items:center;padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
+  .bwell{font-size:26px;font-weight:700;line-height:1.1}
+  @media (prefers-reduced-motion: reduce){.bgrow{transition-property:background-color!important}}
+
+  .shcard{border:2px solid var(--ink);background:#fff;margin:16px 0 4px}
+  .shcard img{display:block;width:100%;height:auto;border-bottom:2px solid var(--ink)}
+  .shcard div{padding:10px 12px}
+  .shcard b{display:block;font-size:15px}
+  .shcard span{font-size:13px;color:var(--muted)}
+  a.mrow{text-decoration:none}
 </style>
 </head>
 <body>
@@ -321,6 +373,9 @@
       <button class="mrow" data-go="sm">
         <svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 16A8 8 0 0 1 10 5a8 8 0 1 0 9 11z"/></svg>
         <span class="t"><b>Sleep &amp; mood</b><span id="sumSM">Two quick questions</span></span><span class="chev">›</span></button>
+      <button class="mrow" data-go="bset" data-bsrc="row">
+        <svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="13" cy="13" r="10"/><circle cx="13" cy="13" r="4.5"/></svg>
+        <span class="t"><b>Breathe</b><span>A guided slow-breathing break</span></span><span class="chev">›</span></button>
       <button class="mrow" data-go="tx">
         <svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="9" width="18" height="8" rx="4"/><path d="M13 9v8"/></svg>
         <span class="t"><b>Medicine or treatment</b><span id="sumTx">Took or did something?</span></span><span class="chev">›</span></button>
@@ -400,9 +455,55 @@
       </div>
       <div class="big" id="dMsg">Logged.</div>
       <p class="sub" id="dSub"></p>
-      <button class="btn" data-go="chart">See my chart</button>
+      <div class="boffer" id="dBreathe" hidden>
+        <div class="bo-card"><div class="bo-ic" aria-hidden="true"><i></i></div><div><b>Breathe with me?</b><span>Two minutes of slow breathing can take the edge off.</span></div></div>
+        <button class="btn" style="margin:12px 0 8px" data-go="bset" data-bsrc="offer">Start breathing</button>
+        <button class="btn ghost" style="margin:0 0 4px" id="dBreatheNo">Not now</button>
+      </div>
+      <button class="btn" data-go="chart" id="dChart">See my chart</button>
       <button class="btn ghost" style="margin-top:0" data-go="log">Back to start</button>
     </div>
+  </section>
+
+  <!-- BREATHE: setup -->
+  <section class="view" id="v-bset">
+    <div class="topbar"><button id="bsetBack" aria-label="Back">‹</button><span>BREATHE</span><i style="width:44px"></i></div>
+    <h2 style="margin-top:8px">Breathe through the pain</h2>
+    <p class="sub">Slow breathing, with a longer breath out, helps the body relax.</p>
+    <h3>Pattern</h3>
+    <div class="bpat" id="bPattern" role="radiogroup" aria-label="Breathing pattern"></div>
+    <h3>How long</h3>
+    <div class="seg s3b" id="bLen"><button data-m="1">1 min</button><button data-m="2" class="on">2 min</button><button data-m="5">5 min</button></div>
+    <label class="toggle"><span><b>Gentle buzz</b><small>A soft vibration when it’s time to switch, so you can close your eyes. (Not every phone can vibrate.)</small></span><input type="checkbox" id="bBuzz" checked></label>
+    <button class="btn" id="bBegin">Begin</button>
+    <p class="hint" style="text-align:left">Stop at any time if you feel dizzy, and breathe normally.</p>
+  </section>
+
+  <!-- BREATHE: running -->
+  <section class="view" id="v-brun">
+    <div class="brun-top"><span id="bTitle">CALM · 2 MIN</span><button id="bEnd">End</button></div>
+    <div class="bcue" aria-live="polite"><div id="bCue">Get ready</div><small id="bHint">Find a comfortable position</small></div>
+    <div class="bstage" aria-hidden="true">
+      <div class="bring"></div>
+      <div class="bgrow" id="bGrow"></div>
+      <div class="bcore" id="bCount">3</div>
+    </div>
+    <div class="bprog"><div class="blines" id="bLines"></div>
+      <div class="bmeta"><span id="bBreath">Breath 0 of 12</span><span id="bLeft">2:00 left</span></div></div>
+    <div class="bctl"><button class="btn ghost" id="bPause">Pause</button></div>
+  </section>
+
+  <!-- BREATHE: after -->
+  <section class="view" id="v-bafter">
+    <div class="bdone"><div class="bo-ic big" aria-hidden="true"><i></i></div>
+      <div><div class="bwell">Well done.</div><div class="sub" id="baSum" style="margin:0"></div></div></div>
+    <h2 style="margin-top:22px">How is your pain now?</h2>
+    <p class="sub" id="baBefore"></p>
+    <div class="faces" id="baScale" role="radiogroup" aria-label="Pain now"></div>
+    <div class="compare" id="baCompare"></div>
+    <button class="btn" id="baSave" disabled>Save</button>
+    <button class="btn ghost" style="margin-top:0" id="baSkip">Skip</button>
+    <p class="hint" id="baNote">Saved as a new entry. Breathing joins “What helps you most” on your chart.</p>
   </section>
 
   <!-- CHART -->
@@ -436,7 +537,9 @@
   <!-- MORE -->
   <section class="view" id="v-more">
     <h2>More</h2>
+    <button class="mrow" data-go="share"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="10" width="14" height="13" rx="2"/><path d="M13 16V3M9 7l4-4 4 4"/></svg><span class="t"><b>Share Tally</b><span>Send it to someone, or add it to your home screen</span></span><span class="chev">›</span></button>
     <button class="mrow" data-go="rem"><span class="t"><b>Daily reminders</b><span id="sumRem">A gentle nudge to check in</span></span><span class="chev">›</span></button>
+    <button class="mrow" data-go="bset" data-bsrc="more"><span class="t"><b>Breathe</b><span>A guided slow-breathing break</span></span><span class="chev">›</span></button>
     <button class="mrow" data-go="report"><span class="t"><b>Doctor report</b><span>A one-page summary to print or save as PDF</span></span><span class="chev">›</span></button>
     <div class="row">
       <div style="flex:1"><b>Your name on the report</b><p>Optional. Kept only on this phone.</p><input type="text" id="patientName" maxlength="60" placeholder="Your name" style="margin-top:8px"></div>
@@ -459,6 +562,18 @@
       <button id="clearBtn" class="danger">Delete</button>
     </div>
     <p class="about">Your entries are kept only on this phone, in this browser. Your pain entries are never sent anywhere. If you turn on “Follow my location” on the Weather page, a rough location (to within about 5 miles) is saved with each entry on this phone and sent to the free weather service Open-Meteo only to look up the weather. Back up now and then so you don't lose anything if you clear your browser data.<br><br>Tally is a log, not medical advice. If your pain suddenly changes or gets much worse, contact your doctor.</p>
+  </section>
+
+  <!-- SHARE -->
+  <section class="view" id="v-share">
+    <div class="topbar"><button data-go="more" aria-label="Back">‹</button><span>SHARE TALLY</span><i style="width:44px"></i></div>
+    <h2 style="margin-top:8px">Share Tally</h2>
+    <p class="sub">Your friend gets a link to a page that shows them how to put Tally on their home screen. Your own entries are never shared.</p>
+    <div class="shcard"><img src="og-image.png" alt="Preview: Tally, a simple chronic pain tracker"><div><b>Tally — a simple chronic pain tracker</b><span id="shHost"></span></div></div>
+    <button class="btn" id="shShare">Share…</button>
+    <button class="btn ghost" id="shCopy" style="margin-top:0">Copy link</button>
+    <h3>On your own phone</h3>
+    <a class="mrow" id="shInstall" href="install.html"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="2" width="12" height="22" rx="2.5"/><path d="M13 8v8M9.5 12.5 13 16l3.5-3.5"/></svg><span class="t"><b>Add Tally to your home screen</b><span>Steps for Safari and Chrome on iPhone, Android and computer</span></span><span class="chev">›</span></a>
   </section>
 
   <!-- REMINDERS -->
@@ -672,7 +787,9 @@
     let s=entries.length===1?'Your first entry. Log a few more to see your chart take shape.':'You have '+entries.length+' entries.';
     if(prev){ const d=e.level-prev.level; s+=d===0?' Same as last time.':d<0?` That’s ${-d} lower than last time.`:` That’s ${d} higher than last time.`; }
     if(e.ask) s+=' Tally will ask how you feel in about an hour.';
-    $('#dSub').textContent=s; go('done');
+    $('#dSub').textContent=s;
+    $('#dBreathe').hidden=e.level<6; $('#dChart').className=e.level<6?'btn':'btn ghost';
+    go('done');
   }
 
   // ---------- Body map ----------
@@ -791,6 +908,8 @@
   function askNotifyOnce(){ try{ if('Notification' in window&&Notification.permission==='default') Notification.requestPermission(); }catch(e){} }
   let fuTimer; function scheduleFollowCheck(){ clearTimeout(fuTimer); fuTimer=setTimeout(()=>{ renderBanner(); scheduleFollowCheck(); },60000); }
   scheduleFollowCheck();
+
+  $('#dBreatheNo').onclick=()=>{ $('#dBreathe').hidden=true; $('#dChart').className='btn'; };
 
   // ===================== WEATHER =====================
   const WKEY='tally.wx.v2', LKEY='tally.loc.v1', GKEY='tally.gps.v1', PKEY='tally.pos.v1';
@@ -1075,13 +1194,120 @@
   }
 
 
+  // ===================== BREATHING GUIDE =====================
+  const BPAT={
+    calm:{name:'Calm',desc:'In for 4 · out for 6',steps:[['in',4],['out',6]]},
+    box:{name:'Box',desc:'In 4 · hold 4 · out 4 · hold 4',steps:[['in',4],['hold',4],['out',4],['rest',4]]},
+    sleepy:{name:'Sleepy',desc:'In 4 · hold 7 · out 8',steps:[['in',4],['hold',7],['out',8]]}};
+  const BCUE={in:['Breathe in','Slowly, through your nose'],hold:['Hold','Gently, no strain'],out:['Breathe out','Gently, like blowing on soup'],rest:['Rest','Wait before the next breath']};
+  const BKEY='tally.breathe.v1';
+  let bset=store.get(BKEY,{pat:'calm',mins:2,buzz:true});
+  let bs=null;        // running session
+  let bBefore=null;   // {level,id} pain before breathing, if known
+  let bReturn='log';
+  const reduceMotion=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function renderBSet(){
+    const el=$('#bPattern'); el.innerHTML='';
+    Object.entries(BPAT).forEach(([k,p])=>{ const b=document.createElement('button'); const on=bset.pat===k;
+      b.className=on?'on':''; b.setAttribute('role','radio'); b.setAttribute('aria-checked',on);
+      b.innerHTML=`<span><b>${p.name}</b><small>${p.desc}</small></span><i aria-hidden="true"></i>`;
+      b.onclick=()=>{ bset.pat=k; store.set(BKEY,bset); renderBSet(); }; el.appendChild(b); });
+    document.querySelectorAll('#bLen button').forEach(b=>{ b.classList.toggle('on',+b.dataset.m===bset.mins); b.onclick=()=>{ bset.mins=+b.dataset.m; store.set(BKEY,bset); renderBSet(); }; });
+    $('#bBuzz').checked=bset.buzz;
+  }
+  $('#bBuzz').onchange=e=>{ bset.buzz=e.target.checked; store.set(BKEY,bset); };
+  $('#bsetBack').onclick=()=>go(bReturn);
+  // Remember where breathing was started from, and the pain just before it
+  document.addEventListener('click',ev=>{ const b=ev.target.closest('[data-bsrc]'); if(!b) return;
+    const src=b.dataset.bsrc; bReturn=src==='more'?'more':'log';
+    const last=[...entries].sort((a,b)=>b.t-a.t)[0];
+    bBefore=(last&&Date.now()-last.t<30*60000)?{level:last.level,id:last.id}:null; },true);
+
+  const fmtMS=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+  let wakeLock=null;
+  async function keepAwake(on){ try{ if(on&&'wakeLock' in navigator) wakeLock=await navigator.wakeLock.request('screen'); else if(!on&&wakeLock){ await wakeLock.release(); wakeLock=null; } }catch(e){} }
+
+  $('#bBegin').onclick=()=>{
+    const p=BPAT[bset.pat], cyc=p.steps.reduce((s,x)=>s+x[1],0);
+    const total=Math.max(1,Math.round(bset.mins*60/cyc));
+    bs={p,total,done:0,step:-1,left:0,remainTotal:total*cyc,paused:false,timer:null,start:Date.now()};
+    $('#bTitle').textContent=`${p.name.toUpperCase()} · ${bset.mins} MIN`;
+    $('#bLines').innerHTML=Array.from({length:total},()=>'<i></i>').join('');
+    $('#bPause').textContent='Pause';
+    go('brun'); keepAwake(true);
+    // 3-second "get ready" countdown
+    const grow=$('#bGrow'); grow.style.transitionDuration='0s'; grow.style.transform='scale(.5)';
+    $('#bCue').textContent='Get ready'; $('#bHint').textContent='Find a comfortable position';
+    let n=3; $('#bCount').textContent=n; updateMeta();
+    bs.timer=setInterval(()=>{ if(bs.paused) return; n--; if(n>0){ $('#bCount').textContent=n; } else { clearInterval(bs.timer); nextStep(); } },1000);
+  };
+  function updateMeta(){
+    $('#bBreath').textContent=`Breath ${Math.min(bs.done+ (bs.step>=0?1:0),bs.total)} of ${bs.total}`;
+    $('#bLeft').textContent=fmtMS(Math.max(0,bs.remainTotal))+' left';
+    [...$('#bLines').children].forEach((x,i)=>x.classList.toggle('on',i<bs.done));
+  }
+  function setCircle(kind,secs){
+    const g=$('#bGrow'), rm=reduceMotion();
+    g.style.transitionDuration=(rm?.6:secs)+'s';
+    if(kind==='in') g.style.transform=rm?'scale(.75)':'scale(1)';
+    if(kind==='out') g.style.transform=rm?'scale(.75)':'scale(.5)';
+    if(rm) g.style.backgroundColor=kind==='in'?'#76B38C':kind==='out'?'#C9E2D0':'';
+  }
+  function nextStep(){
+    bs.step++;
+    if(bs.step>=bs.p.steps.length){ bs.step=0; bs.done++; if(bs.done>=bs.total){ updateMeta(); return finish(); } }
+    const [kind,secs]=bs.p.steps[bs.step];
+    $('#bCue').textContent=BCUE[kind][0]; $('#bHint').textContent=BCUE[kind][1];
+    setCircle(kind,secs); bs.left=secs; $('#bCount').textContent=secs; updateMeta();
+    if(bset.buzz&&navigator.vibrate) navigator.vibrate(kind==='in'?40:kind==='out'?[20,60,20]:15);
+    runTick();
+  }
+  function runTick(){
+    clearInterval(bs.timer);
+    bs.timer=setInterval(()=>{ if(bs.paused) return; bs.left--; bs.remainTotal--; updateMeta();
+      if(bs.left>0) $('#bCount').textContent=bs.left; else { clearInterval(bs.timer); nextStep(); } },1000);
+  }
+  $('#bPause').onclick=()=>{
+    if(!bs) return; bs.paused=!bs.paused; const g=$('#bGrow');
+    if(bs.paused){ const cur=getComputedStyle(g).transform; g.style.transitionDuration='0s'; g.style.transform=cur; $('#bPause').textContent='Resume'; $('#bCue').textContent='Paused'; $('#bHint').textContent='Tap Resume when you’re ready'; }
+    else { $('#bPause').textContent='Pause';
+      if(bs.step<0){ $('#bCue').textContent='Get ready'; $('#bHint').textContent='Find a comfortable position'; return; }
+      const [kind]=bs.p.steps[bs.step]; $('#bCue').textContent=BCUE[kind][0]; $('#bHint').textContent=BCUE[kind][1]; setCircle(kind,bs.left); }
+  };
+  $('#bEnd').onclick=()=>{ if(!bs) return; if(bs.done<1&&!confirm('End now? You haven’t finished a breath yet.')) return; finish(); };
+  function finish(){
+    clearInterval(bs.timer); keepAwake(false);
+    const secs=Math.round((Date.now()-bs.start)/1000);
+    bs.result={pattern:bs.p.name,breaths:bs.done,secs};
+    if(bs.done<1){ bs=null; go(bReturn); return; }
+    $('#baSum').textContent=`${bs.done} slow breath${bs.done>1?'s':''} · ${fmtMS(secs)}`;
+    $('#baBefore').textContent=bBefore?`Before breathing it was ${bBefore.level}.`:'';
+    baLevel=null; $('#baSave').disabled=true; $('#baCompare').innerHTML='';
+    faceList($('#baScale'),i=>{ baLevel=i; $('#baSave').disabled=false;
+      if(bBefore){ const d=i-bBefore.level;
+        $('#baCompare').innerHTML=`<span class="o" style="background:${col(bBefore.level)};color:${txt(bBefore.level)}">${bBefore.level}</span><span style="font-size:24px">→</span><span class="o" style="background:${col(i)};color:${txt(i)}">${i}</span><b style="font-size:19px;color:${d<0?G:INK}">${d===0?'No change':d<0?'Down '+(-d):'Up '+d}</b>`; } },true);
+    go('bafter');
+  }
+  let baLevel=null;
+  $('#baSave').onclick=()=>{
+    if(baLevel===null||!bs) return;
+    const now=Date.now();
+    entries.push({id:now.toString(36)+'b',t:now,level:baLevel,where:[],feel:[],note:'After breathing',
+      breath:{...bs.result,before:bBefore?bBefore.level:null}});
+    save(); bs=null; toast('Saved. Well done.'); go('log');
+  };
+  $('#baSkip').onclick=()=>{ bs=null; go(bReturn); };
+
   // ===================== NAVIGATION =====================
   let range=7, shown=20;
-  const TABOF={log:'log',where:'log',sm:'log',tx:'log',follow:'log',done:'log',chart:'chart',report:'chart',wx:'wx',more:'more',rem:'more'};
+  const TABOF={log:'log',where:'log',sm:'log',tx:'log',follow:'log',done:'log',chart:'chart',report:'chart',wx:'wx',more:'more',rem:'more',share:'more',bset:'log',brun:'log',bafter:'log'};
   function go(v){
     document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
     document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===TABOF[v]));
-    $('#hdr').style.display=v==='report'?'none':'';
+    $('#hdr').style.display=(v==='report'||v==='brun'||v==='bafter')?'none':'';
+    document.querySelector('nav').style.display=v==='brun'?'none':'';
+    if(v==='bset') renderBSet();
     if(v==='log'){ renderTod(); renderSummaries(); renderBanner(); positionHeroTap(); }
     if(v==='where') renderBodies();
     if(v==='sm') renderFive();
@@ -1089,6 +1315,7 @@
     if(v==='chart'){ shown=20; renderChart(); }
     if(v==='wx'){ renderWx(); refreshWx(false); }
     if(v==='rem') renderRem();
+    if(v==='share') $('#shHost').textContent=shareURL().replace(/^https?:\/\//,'').replace(/\/install\.html$/,'');
     if(v==='report') renderReport();
     window.scrollTo(0,0);
   }
@@ -1138,6 +1365,7 @@
     entries.filter(e=>e.txT&&e.t>=since&&(e.meds||e.tx)).forEach(e=>{
       [...(e.meds||[]).map(x=>x.name+(x.dose?' '+x.dose:'')),...(e.tx||[])].forEach(n=>{
         m[n]=m[n]||{n,used:0,drops:[]}; m[n].used++; if(e.after) m[n].drops.push(e.level-e.after.level); }); });
+    entries.filter(e=>e.breath&&e.t>=since).forEach(e=>{ const n='Breathing'; m[n]=m[n]||{n,used:0,drops:[]}; m[n].used++; if(e.breath.before!=null) m[n].drops.push(e.breath.before-e.level); });
     return Object.values(m).map(h=>({...h,avg:h.drops.length?h.drops.reduce((a,b)=>a+b,0)/h.drops.length:null})).sort((a,b)=>(b.drops.length>=3?b.avg:-99)-(a.drops.length>=3?a.avg:-99)||b.used-a.used);
   }
   function renderChart(){
@@ -1178,13 +1406,13 @@
       if(h.drops.length<3) return `<div class="h"><div class="hh"><b>${esc(h.n)}</b><span class="sub" style="font-size:14px">Not enough check-backs yet · ${h.drops.length} of 3</span></div></div>`;
       const w=Math.max(0,Math.min(100,h.avg/4*100));
       return `<div class="h"><div class="hh"><b>${esc(h.n)}</b><span style="font-size:14px"><b style="font-size:17px">${h.avg>0?'−':h.avg<0?'+':''}${Math.abs(h.avg).toFixed(1)}</b> <span class="sub" style="font-size:14px">avg · ${h.drops.length} times</span></span></div><div class="bar"><i style="width:${w}%"></i></div></div>`; }).join('')+
-      `</div><p class="tod-note">How much your pain changed about an hour later, on average. Turn on “Check back in 1 hour” when you log a medicine or treatment.</p>`:'';
+      `</div><p class="tod-note">How much your pain went down afterwards, on average: about an hour later for medicines and treatments, and right after for breathing. Turn on “Check back in 1 hour” when you log a medicine or treatment.</p>`:'';
     // Entries
     const list=[...data].reverse(), box=$('#list');
     if(!list.length){ box.innerHTML='<div class="empty-note">Nothing here yet.</div>'; return; }
     box.innerHTML=list.slice(0,shown).map(e=>{ const d=new Date(e.t);
       const what=[e.where.join(', '),(e.feel||[]).join(', ').toLowerCase()].filter(Boolean).join(' · ');
-      const extra=[e.sleep?`Sleep ${e.sleep}/5`:'',e.mood?`Mood ${e.mood}/5`:'',(e.meds||e.tx)?txLabel(e)+(e.after?` → ${e.after.level} later`:''):''].filter(Boolean).join(' · ');
+      const extra=[e.sleep?`Sleep ${e.sleep}/5`:'',e.mood?`Mood ${e.mood}/5`:'',(e.meds||e.tx)?txLabel(e)+(e.after?` → ${e.after.level} later`:''):'',e.breath?`Breathing · ${e.breath.pattern}, ${e.breath.breaths} breath${e.breath.breaths===1?'':'s'}`+(e.breath.before!=null?` · was ${e.breath.before}`:''):''].filter(Boolean).join(' · ');
       return `<div class="entry"><div class="r" style="background:${col(e.level)};color:${txt(e.level)}">${e.level}</div>
         <div class="body"><div class="when">${d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}, ${fmtTime(d)}${e.flare?'<span class="tag">FLARE</span>':''}</div>
         ${what?`<div class="what">${esc(what)}</div>`:''}${extra?`<div class="what">${esc(extra)}</div>`:''}${e.note?`<div class="note">${esc(e.note)}</div>`:''}</div>
@@ -1226,8 +1454,9 @@
     // meds table
     const since=start.getTime(), mt={};
     data.filter(e=>e.meds||e.tx).forEach(e=>[...(e.meds||[]).map(x=>x.name+(x.dose?' '+x.dose:'')),...(e.tx||[])].forEach(n=>{ mt[n]=mt[n]||{n,c:0,d:[]}; mt[n].c++; if(e.after) mt[n].d.push(e.after.level-e.level); }));
+    data.filter(e=>e.breath).forEach(e=>{ const n='Breathing exercise'; mt[n]=mt[n]||{n,c:0,d:[]}; mt[n].c++; if(e.breath.before!=null) mt[n].d.push(e.level-e.breath.before); });
     const mrows=Object.values(mt).sort((a,b)=>b.c-a.c);
-    if(mrows.length) h+=`<h4>Medicine and treatment</h4><table><thead><tr><th>Medicine or treatment</th><th class="r">Times logged</th><th class="r">Avg pain change about 1 hr later</th></tr></thead><tbody>`+
+    if(mrows.length) h+=`<h4>Medicine and treatment</h4><table><thead><tr><th>Medicine or treatment</th><th class="r">Times logged</th><th class="r">Avg pain change afterwards</th></tr></thead><tbody>`+
       mrows.map(m=>`<tr><td>${esc(m.n)}</td><td class="r">${m.c}</td><td class="r"><b>${m.d.length?(avgOf(m.d)>0?'+':avgOf(m.d)<0?'−':'')+Math.abs(avgOf(m.d)).toFixed(1)+` (${m.d.length} checked)`:'not checked'}</b></td></tr>`).join('')+'</tbody></table>';
     // flares + patterns
     const pats=[];
@@ -1284,6 +1513,16 @@
   }
   setInterval(checkReminders,60000);
 
+  // ===================== SHARE =====================
+  const SITE='https://mightywaters.github.io/tally/';
+  function shareURL(){ try{ const u=new URL('install.html',location.href); if(/^https?:$/.test(u.protocol)&&!/claudeusercontent|claude\.ai/.test(u.host)) return u.href; }catch(e){} return SITE+'install.html'; }
+  const SHARE_TEXT='Tally is a simple, free app for tracking chronic pain. Here\u2019s how to put it on your home screen:';
+  async function copyLink(){ const u=shareURL(); try{ await navigator.clipboard.writeText(u); toast('Link copied'); }catch(e){ prompt('Copy this link:',u); } }
+  $('#shShare').onclick=async()=>{ const u=shareURL();
+    if(navigator.share){ try{ await navigator.share({title:'Tally',text:SHARE_TEXT,url:u}); return; }catch(e){ if(e&&e.name==='AbortError') return; } }
+    copyLink(); };
+  $('#shCopy').onclick=copyLink;
+
   // ===================== MORE =====================
   $('#patientName').value=store.get(NAMEK,''); $('#patientName').oninput=e=>store.set(NAMEK,e.target.value.trim());
   function download(name,text,type){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },500); }
@@ -1291,9 +1530,9 @@
   $('#exportBtn').onclick=()=>{
     if(!entries.length) return toast('No entries to export yet');
     const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
-    const rows=[['Date','Time','Pain (0-10)','Where','Feels like','Flare-up','Sleep (1-5)','Mood (1-5)','Medicine','Treatment','Taken at','Pain about 1 hr later','Notes']].concat(
+    const rows=[['Date','Time','Pain (0-10)','Where','Feels like','Flare-up','Sleep (1-5)','Mood (1-5)','Medicine','Treatment','Taken at','Pain afterwards','Notes']].concat(
       [...entries].sort((a,b)=>a.t-b.t).map(e=>{ const d=new Date(e.t);
-        return [d.toLocaleDateString(),fmtTime(d),e.level,e.where.join('; '),(e.feel||[]).join('; '),e.flare?'yes':'',e.sleep||'',e.mood||'',(e.meds||[]).map(m=>m.name+(m.dose?' '+m.dose:'')).join('; '),(e.tx||[]).join('; '),e.txT?fmtTime(new Date(e.txT)):'',e.after?e.after.level:'',e.note]; }));
+        return [d.toLocaleDateString(),fmtTime(d),e.level,e.where.join('; '),(e.feel||[]).join('; '),e.flare?'yes':'',e.sleep||'',e.mood||'',(e.meds||[]).map(m=>m.name+(m.dose?' '+m.dose:'')).join('; '),[...(e.tx||[]),...(e.breath?[`Breathing (${e.breath.pattern}, ${e.breath.breaths} breaths)`]:[])].join('; '),e.txT?fmtTime(new Date(e.txT)):'',e.after?e.after.level:(e.breath&&e.breath.before!=null?`${e.level} (was ${e.breath.before})`:''),e.note]; }));
     download('Tally pain log '+stampName()+'.csv',rows.map(r=>r.map(q).join(',')).join('\r\n'),'text/csv');
   };
   $('#backupBtn').onclick=()=>download('Tally backup '+stampName()+'.json',JSON.stringify({app:'tally',version:2,entries,custom,meds,rem,name:store.get(NAMEK,'')},null,1),'application/json');
@@ -1322,7 +1561,7 @@
     tick(); renderBanner(); checkReminders();
     const onLog=$('#v-log').classList.contains('on');
     const away=hiddenAt&&Date.now()-hiddenAt>3*60*1000;
-    if(away&&!onLog&&draft.level===null&&!$('#v-report').classList.contains('on')){ go('log'); playIntro(); }
+    if(away&&!onLog&&draft.level===null&&!$('#v-report').classList.contains('on')&&!$('#v-brun').classList.contains('on')&&!$('#v-bafter').classList.contains('on')){ go('log'); playIntro(); }
     else if(away&&onLog) playIntro();
     else if(onLog) renderTod();
   });
