@@ -201,7 +201,7 @@
   .bodies{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
   .bodies figure{margin:0;background:var(--paper);padding:10px 0 6px;text-align:center}
   .bodies figcaption{font-size:12px;font-weight:700;letter-spacing:.2em;margin-bottom:6px}
-  .bodies svg{display:block;margin:0 auto;width:100%;max-width:160px;height:auto}
+  .bodies svg{display:block;margin:0 auto;width:100%;height:auto}
   .bodies [data-part]{cursor:pointer;stroke:var(--ink);stroke-width:2;fill:#F4EFD9}
   .bodies [data-part].on{fill:var(--green)}
   .bodies [data-part]:focus{outline:none;stroke-width:3.5}
@@ -258,6 +258,7 @@
   .rp .logo{display:flex;align-items:center;gap:12px}
   .rp .src{background:#EDF4EE;padding:8px 12px;margin-top:10px;line-height:1.45;display:flex;gap:10px}
   .rp .src b{flex:none;letter-spacing:.12em;font-size:11px;padding-top:1px}
+  .rp,.rp *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .rp h4{margin:16px 0 6px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
   .rp .rs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
   .rp .rs div{border:1.5px solid #1E1C1A;padding:6px 4px;text-align:center}
@@ -270,6 +271,7 @@
   .rp td.r,.rp th.r{text-align:right}
   .rp .hb{display:flex;align-items:center;gap:8px;margin-bottom:4px}
   .rp .hb span:first-child{width:90px}
+  @media (min-width:600px),print{.rp .hb span:first-child{width:140px}}
   .rp .hb div{flex:1;height:9px;background:#EDE7CF}
   .rp .hb div i{display:block;height:9px;background:#2F6B33}
   .rp .hb span:last-child{width:46px;text-align:right}
@@ -283,6 +285,10 @@
     body{background:#fff;padding:0}
     header,nav,.toast,.rp-tools,.view:not(#v-report){display:none!important}
     #v-report{display:block!important;margin:0;padding:0}
+    .rp h4{margin:10px 0 4px}
+    .rp th,.rp td{padding:2px 6px}
+    .rp .qline{height:20px}
+    .rp .foot{margin-top:8px}
     .wrap{max-width:none;padding:0}
   }
 
@@ -365,6 +371,9 @@
     <p class="todnote" id="todNote"></p>
     <div class="faces" id="scale" role="radiogroup" aria-label="Pain level from 0 to 10"></div>
 
+    <h3 id="nh">Notes <span class="opt">· optional</span></h3>
+    <label for="note" style="display:block;font-size:19px;font-weight:700;margin-bottom:8px">What were you doing when it hurt?</label>
+    <textarea id="note" placeholder="For example: moved from my chair to the car, sat too long, slept badly"></textarea>
     <h3>Add more <span class="opt">· optional</span></h3>
     <div class="more-list">
       <button class="mrow" data-go="where">
@@ -384,8 +393,6 @@
         <span class="t"><b>This is a flare-up</b><span>Marks it on your chart</span></span>
         <input id="flare" type="checkbox"></label>
     </div>
-    <h3>Note <span class="opt">· optional</span></h3>
-    <textarea id="note" placeholder="What were you doing? Anything that helped or made it worse?"></textarea>
     <button class="btn" id="saveBtn" disabled>Save</button>
     <p class="hint" id="saveHint">Pick a line to save.</p>
   </section>
@@ -396,11 +403,13 @@
     <h2 style="margin-top:8px">Tap where it hurts</h2>
     <p class="sub">Tap again to remove. Pick as many as you like.</p>
     <div class="bodies" id="bodies"></div>
-    <div class="sides"><span>Their right · their left</span><span>Their left · their right</span></div>
+    <p class="sub" style="font-size:14px;margin-top:8px">Left and right are always <b style="color:var(--ink)">your own</b> left and right.</p>
     <h3>Selected</h3>
     <div class="chips" id="whereSel"></div>
-    <h3>What does it feel like? <span class="opt">· optional</span></h3>
+    <div id="wh" style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h3>What does it feel like?</h3><button class="linkbtn" id="feelEdit" style="white-space:nowrap">Edit words</button></div>
+    <p class="sub" id="feelHelp" hidden style="margin-bottom:12px">Tap a word to remove it from your list. Past entries keep it.</p>
     <div class="chips" id="feelChips"></div>
+    <div id="feelGone" hidden></div>
     <div class="addrow"><input type="text" id="feelAdd" placeholder="Add a word" maxlength="30"><button type="button" id="feelAddBtn">Add</button></div>
     <button class="btn" data-go="log">Done</button>
   </section>
@@ -636,7 +645,7 @@
     set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } }
   };
   let entries=store.get(KEY,[]);
-  let custom=store.get(CUSTOM,{where:[],feel:[],tx:[]}); custom.tx=custom.tx||[]; custom.feel=custom.feel||[];
+  let custom=store.get(CUSTOM,{where:[],feel:[],tx:[]}); custom.tx=custom.tx||[]; custom.feel=custom.feel||[]; custom.hid=custom.hid||[];
   let meds=store.get(MEDS,[]);
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const col=n=>FILL[Math.max(0,Math.min(10,Math.round(n)))];
@@ -793,25 +802,29 @@
   }
 
   // ---------- Body map ----------
+  const half=(cx,cy,r,left)=>`M${cx} ${cy-r}A${r} ${r} 0 0 ${left?0:1} ${cx} ${cy+r}Z`;
   const PARTS_BODY=[
-    ['head','circle',[80,26,19],'Head','Back of head'],['neck','rect',[72,45,16,12],'Neck','Back of neck'],
-    ['chest','rect',[52,59,56,50],'Chest','Upper back'],['belly','rect',[52,111,56,40],'Stomach','Lower back'],
-    ['hipA','rect',[52,153,27,30],'Right hip','Left buttock'],['hipB','rect',[81,153,27,30],'Left hip','Right buttock'],
-    ['uaA','rect',[30,61,19,58],'Right upper arm','Left upper arm'],['uaB','rect',[111,61,19,58],'Left upper arm','Right upper arm'],
-    ['faA','rect',[27,121,18,54],'Right forearm','Left forearm'],['faB','rect',[115,121,18,54],'Left forearm','Right forearm'],
-    ['hA','circle',[36,186,9],'Right hand','Left hand'],['hB','circle',[124,186,9],'Left hand','Right hand'],
-    ['thA','rect',[54,185,24,62],'Right thigh','Back of left thigh'],['thB','rect',[82,185,24,62],'Left thigh','Back of right thigh'],
-    ['knA','circle',[66,259,11],'Right knee','Back of left knee'],['knB','circle',[94,259,11],'Left knee','Back of right knee'],
-    ['shA','rect',[56,272,20,56],'Right shin','Left calf'],['shB','rect',[84,272,20,56],'Left shin','Right calf'],
-    ['ftA','rect',[50,330,26,12],'Right foot','Left heel'],['ftB','rect',[84,330,26,12],'Left foot','Right heel']];
+    ['x','path',half(79,27,25,1),'Right side of head','Back of head, left'],['x','path',half(81,27,25,0),'Left side of head','Back of head, right'],
+    ['x','rect',[60,54,19,15],'Right side of neck','Back of neck, left'],['x','rect',[81,54,19,15],'Left side of neck','Back of neck, right'],
+    ['x','rect',[52,71,56,48],'Chest',['Upper back, left','Upper back, right']],['x','rect',[52,121,56,38],'Stomach',['Lower back, left','Lower back, right']],
+    ['x','circle',[38,83,12],'Right shoulder','Back of left shoulder'],['x','circle',[122,83,12],'Left shoulder','Back of right shoulder'],
+    ['x','rect',[52,161,27,30],'Right hip','Left buttock'],['x','rect',[81,161,27,30],'Left hip','Right buttock'],
+    ['x','rect',[29,97,19,42],'Right upper arm','Left upper arm'],['x','rect',[112,97,19,42],'Left upper arm','Right upper arm'],
+    ['x','rect',[28,141,18,44],'Right forearm','Left forearm'],['x','rect',[114,141,18,44],'Left forearm','Right forearm'],
+    ['x','circle',[37,197,10],'Right hand','Left hand'],['x','circle',[123,197,10],'Left hand','Right hand'],
+    ['x','rect',[54,193,24,58],'Right thigh','Back of left thigh'],['x','rect',[82,193,24,58],'Left thigh','Back of right thigh'],
+    ['x','circle',[66,264,11],'Right knee','Back of left knee'],['x','circle',[94,264,11],'Left knee','Back of right knee'],
+    ['x','rect',[56,277,20,52],'Right shin','Left calf'],['x','rect',[84,277,20,52],'Left shin','Right calf'],
+    ['x','rect',[50,331,26,13],'Right foot','Left heel'],['x','rect',[84,331,26,13],'Left foot','Right heel']];
   function bodySvg(back){
     let g='';
-    PARTS_BODY.forEach(p=>{
-      const name=back?p[4]:p[3], on=draft.where.includes(name);
-      const a=p[2], common=`data-part="${esc(name)}" class="${on?'on':''}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${esc(name)}"`;
-      g+= p[1]==='circle'?`<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" ${common}/>`:`<rect x="${a[0]}" y="${a[1]}" width="${a[2]}" height="${a[3]}" ${common}/>`;
-    });
-    return `<figure><figcaption>${back?'BACK':'FRONT'}</figcaption><svg viewBox="0 0 160 350">${g}</svg></figure>`;
+    const put=(type,a,name)=>{ const on=draft.where.includes(name);
+      const c=`data-part="${esc(name)}" class="${on?'on':''}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${esc(name)}"`;
+      g+= type==='path'?`<path d="${a}" ${c}/>`:type==='circle'?`<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" ${c}/>`:`<rect x="${a[0]}" y="${a[1]}" width="${a[2]}" height="${a[3]}" ${c}/>`; };
+    PARTS_BODY.forEach(p=>{ const n=back?p[4]:p[3], a=p[2];
+      if(Array.isArray(n)){ put('rect',[a[0],a[1],27,a[3]],n[0]); put('rect',[a[0]+29,a[1],27,a[3]],n[1]); } else put(p[1],a,n); });
+    const t=(x,l)=>`<text x="${x}" y="12" font-size="7.5" font-weight="700" text-anchor="middle" fill="#1E1C1A">${l}</text>`;
+    return `<figure><figcaption>${back?'BACK':'FRONT'}</figcaption><svg viewBox="23 0 114 347">${t(36,back?'LEFT':'RIGHT')}${t(124,back?'RIGHT':'LEFT')}${g}</svg></figure>`;
   }
   function renderBodies(){
     $('#bodies').innerHTML=bodySvg(false)+bodySvg(true);
@@ -823,14 +836,21 @@
     sel.innerHTML=draft.where.length?draft.where.map(w=>`<button class="chip x" data-rm="${esc(w)}" aria-label="Remove ${esc(w)}">${esc(w)} ✕</button>`).join(''):'<span class="sub">Nothing picked yet.</span>';
     sel.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{ draft.where=draft.where.filter(x=>x!==b.dataset.rm); renderBodies(); renderSummaries(); });
     const fc=$('#feelChips'); fc.innerHTML='';
-    [...FEEL,...custom.feel].forEach(w=>{ const c=document.createElement('button'); c.className='chip'+(draft.feel.includes(w)?' on':''); c.textContent=w; c.setAttribute('aria-pressed',draft.feel.includes(w));
-      c.onclick=()=>{ const i=draft.feel.indexOf(w); i>=0?draft.feel.splice(i,1):draft.feel.push(w); renderBodies(); renderSummaries(); }; fc.appendChild(c); });
+    $('#feelHelp').hidden=!editW; $('#feelEdit').textContent=editW?'Done editing':'Edit words';
+    [...FEEL,...custom.feel].filter(w=>!custom.hid.includes(w)).forEach(w=>{ const c=document.createElement('button'); c.className='chip'+(!editW&&draft.feel.includes(w)?' on':''); c.textContent=w+(editW?'  ✕':''); if(editW) c.setAttribute('aria-label','Remove '+w); else c.setAttribute('aria-pressed',draft.feel.includes(w));
+      if(editW) c.style.borderStyle='dashed';
+      c.onclick=()=>{ if(editW){ custom.hid.push(w); store.set(CUSTOM,custom); draft.feel=draft.feel.filter(x=>x!==w); } else { const i=draft.feel.indexOf(w); i>=0?draft.feel.splice(i,1):draft.feel.push(w); } renderBodies(); renderSummaries(); }; fc.appendChild(c); });
+    const fg=$('#feelGone'); fg.hidden=!(editW&&custom.hid.length); fg.innerHTML='<h3>Removed · tap to put back</h3><div class="chips"></div>';
+    custom.hid.forEach(w=>{ const c=document.createElement('button'); c.className='chip'; c.style.cssText='border-color:#BDB59A;color:var(--muted)'; c.textContent='+ '+w; c.setAttribute('aria-label','Put back '+w); c.onclick=()=>{ custom.hid=custom.hid.filter(x=>x!==w); store.set(CUSTOM,custom); renderBodies(); }; fg.lastChild.appendChild(c); });
   }
+  let editW=false;
+  $('#feelEdit').onclick=()=>{ editW=!editW; renderBodies(); };
   function addCustom(kind,input,base,target){
     const v=input.value.trim().replace(/\s+/g,' '); if(!v) return; const v2=v[0].toUpperCase()+v.slice(1);
     const all=[...base,...custom[kind]]; let hit=all.find(x=>x.toLowerCase()===v2.toLowerCase());
     if(!hit){ custom[kind].push(v2); store.set(CUSTOM,custom); hit=v2; }
-    if(!target.includes(hit)) target.push(hit); input.value='';
+    if(kind==='feel'&&custom.hid.includes(hit)){ custom.hid=custom.hid.filter(x=>x!==hit); store.set(CUSTOM,custom); }
+    if(!(kind==='feel'&&editW)&&!target.includes(hit)) target.push(hit); input.value='';
   }
   $('#feelAddBtn').onclick=()=>{ addCustom('feel',$('#feelAdd'),FEEL,draft.feel); renderBodies(); renderSummaries(); };
   $('#feelAdd').onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); $('#feelAddBtn').click(); } };
@@ -1309,7 +1329,7 @@
     document.querySelector('nav').style.display=v==='brun'?'none':'';
     if(v==='bset') renderBSet();
     if(v==='log'){ renderTod(); renderSummaries(); renderBanner(); positionHeroTap(); }
-    if(v==='where') renderBodies();
+    if(v==='where'){ editW=false; renderBodies(); }
     if(v==='sm') renderFive();
     if(v==='tx') renderTx();
     if(v==='chart'){ shown=20; renderChart(); }
@@ -1469,6 +1489,8 @@
     }catch(e){}
     h+=`<div class="two"><div><h4>Flare-ups</h4>${runs.length?runs.map(r=>`<b>${new Date(r.start).toLocaleDateString(undefined,{month:'short',day:'numeric'})}${r.days>1?' – '+new Date(r.end).toLocaleDateString(undefined,{month:'short',day:'numeric'}):''}</b> · ${r.days} day${r.days>1?'s':''} · highest ${r.max}`).join('<br>'):'None marked.'}</div>
       <div><h4>Patterns</h4>${pats.length?pats.map(esc).join('<br>'):'No clear patterns yet.'}</div></div>`;
+    const nt=data.filter(e=>e.note&&!e.followOf&&!e.breath).sort((a,b)=>b.level-a.level||b.t-a.t).slice(0,3);
+    if(nt.length) h+=`<h4 id="rn">What I was doing · notes from my highest-pain entries</h4><table><tbody>`+nt.map(e=>`<tr><td style="white-space:nowrap">${new Date(e.t).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</td><td><b>${e.level}</b></td><td>${esc(e.note.length>100?e.note.slice(0,97)+'…':e.note)}</td></tr>`).join('')+'</tbody></table>';
     h+=`<h4>Questions for my appointment</h4><div class="qline"></div><div class="qline"></div>`;
     h+=`<div class="foot"><b>Data source: Tally chronic pain tracker app.</b> Report created by Tally on ${dfmt(new Date())}. Ratings are self-reported. Patterns show what tends to happen together, not what causes the pain.</div>`;
     $('#rp').innerHTML=h;
@@ -1542,7 +1564,7 @@
     try{ const d=JSON.parse(await f.text()); if(!Array.isArray(d.entries)) throw 0;
       const have=new Set(entries.map(e=>e.id)); let added=0;
       d.entries.forEach(e=>{ if(e&&typeof e.level==='number'&&e.t&&!have.has(e.id)){ entries.push({where:[],feel:[],note:'',...e}); added++; } });
-      if(d.custom) ['where','feel','tx'].forEach(k=>(d.custom[k]||[]).forEach(w=>{ custom[k]=custom[k]||[]; if(!custom[k].includes(w)) custom[k].push(w); }));
+      if(d.custom) ['where','feel','tx','hid'].forEach(k=>(d.custom[k]||[]).forEach(w=>{ custom[k]=custom[k]||[]; if(!custom[k].includes(w)) custom[k].push(w); }));
       (d.meds||[]).forEach(m=>{ if(!meds.some(x=>x.name===m.name&&x.dose===m.dose)) meds.push(m); });
       store.set(CUSTOM,custom); store.set(MEDS,meds); save(); toast(added+' entries restored'); renderTod();
     }catch(e){ toast('That file isn’t a Tally backup'); }
